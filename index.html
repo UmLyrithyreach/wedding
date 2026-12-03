@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tola &amp; Rantheara · Wedding</title>
+<link rel="artifact-thumbnail" href="images/share-preview.jpg">
+
+<!-- What Telegram / Messenger show when you paste the link.
+     After you upload the site, replace YOUR-SITE-LINK with your real address. -->
+<meta property="og:title" content="សិរីសួស្តីអាពាហ៍ពិពាហ៍ · Tola &amp; Rantheara">
+<meta property="og:description" content="សូមគោរពអញ្ជើញ · Friday, 18 December 2026">
+<meta property="og:image" content="https://YOUR-SITE-LINK/images/share-preview.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c2410">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Moul&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="video" href="images/intro.mp4">
+</head>
+<body class="locked">
+
+<!-- Gold ornaments (filigree corners, divider, rings) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="leaf" d="M0 0C8-10 26-12 38 0C26 12 8 10 0 0Z"/>
+    <symbol id="flo" viewBox="0 0 130 130">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M5 125V34Q5 5 34 5H125" stroke-width="1.6"/>
+        <path d="M13 125V40Q13 13 40 13H125" stroke-width=".8"/>
+        <path d="M22 92C22 52 52 22 92 22" stroke-width="1.4"/>
+        <path d="M92 22c12 0 19 7 19 15s-7 13-13 10-6-11 1-12" stroke-width="1.4"/>
+        <path d="M22 92c0 12 7 19 15 19s13-7 10-13-11-6-12 1" stroke-width="1.4"/>
+        <path d="M30 30c10 3 17 10 20 20" stroke-width="1.2"/>
+        <path d="M58 30c6-6 14-8 20-6M30 58c-6 6-8 14-6 20" stroke-width="1"/>
+      </g>
+      <g fill="currentColor">
+        <use href="#leaf" transform="translate(46 46) rotate(-45) scale(.7)"/>
+        <use href="#leaf" transform="translate(62 30) rotate(-20) scale(.45)"/>
+        <use href="#leaf" transform="translate(30 62) rotate(-70) scale(.45)"/>
+        <circle cx="22" cy="22" r="3"/>
+      </g>
+    </symbol>
+    <symbol id="divider" viewBox="0 0 240 24">
+      <path d="M0 12H92M148 12H240" stroke="currentColor" stroke-width="1"/>
+      <use href="#leaf" transform="translate(114 12) rotate(180) scale(.55)" fill="currentColor"/>
+      <use href="#leaf" transform="translate(126 12) scale(.55)" fill="currentColor"/>
+      <circle cx="120" cy="12" r="3.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="rings" viewBox="0 0 60 40">
+      <g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="23" cy="22" r="13"/><circle cx="37" cy="22" r="13"/></g>
+      <path d="M37 9l-3-5h6z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Live garden background (arch, butterflies, birds) behind the whole page -->
+<div class="page-bg" aria-hidden="true">
+  <video class="page-bg-vid" id="bgVid" autoplay muted loop playsinline preload="auto"></video>
+  <div class="page-bg-shade"></div>
+</div>
+<!-- Flocks of birds that fly across the screen now and then (see app.js) -->
+<div class="birds-layer" id="birdsLayer" aria-hidden="true"></div>
+
+<!-- ============ COVER ============ -->
+<section class="cover glitter" id="cover">
+  <img class="fl fl-tl" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+  <img class="fl fl-tr" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+  <img class="fl fl-bl" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+  <img class="fl fl-br" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+  <div class="falling" aria-hidden="true"></div>
+
+  <div class="cover-in">
+    <p class="km-title gold" data-k="titleKm"></p>
+    <p class="en-small">The Wedding Day</p>
+    <div class="arch-wrap aw-sm"><img class="arch-fl" src="images/flowers-arch.webp" alt="" aria-hidden="true"><div class="arch"><img src="images/photo-green-2.jpg" alt="Bride and groom in the garden"></div></div>
+    <h1 class="names"><span data-k="groomFirstEn"></span> <i>&amp;</i> <span data-k="brideFirstEn"></span></h1>
+    <p class="cover-date" data-k="dateEn"></p>
+
+    <div class="guest">
+      <p class="km">សូមគោរពអញ្ជើញ</p>
+      <p class="guest-name" id="guestName"></p>
+    </div>
+
+    <button class="btn-open" id="openBtn" type="button">
+      <span class="km">បើកធៀប</span><span>Open invitation</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ INTRO VIDEO (3–4 s after tapping Open) ============ -->
+<section class="intro" id="intro" hidden aria-label="Intro">
+  <video id="introVid" src="images/intro.mp4" poster="images/intro-poster.jpg" muted playsinline preload="auto"></video>
+  <div class="intro-shade"></div>
+  <div class="intro-text">
+    <p class="intro-km" id="introKm"></p>
+    <p class="intro-names" id="introNames" aria-hidden="true"></p>
+    <p class="intro-date" data-k="dateEn"></p>
+  </div>
+  <p class="intro-skip">ចុចដើម្បីរំលង · Tap to skip</p>
+</section>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="band hero">
+    <img class="fl fl-tl fl-hero" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+    <img class="fl fl-tr fl-hero" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+    <div class="hero-photo">
+      <div class="arch-wrap aw-lg"><img class="arch-fl" src="images/flowers-arch.webp" alt="" aria-hidden="true"><div class="arch"><img src="images/photo-green-1.jpg" alt="Bride and groom making a heart with their hands"></div></div>
+    </div>
+    <div class="hero-text">
+      <p class="km-title gold" data-k="titleKm"></p>
+      <h2 class="names stack-names">
+        <span class="km-name" data-k="groomKm"></span>
+        <span data-k="groomFirstEn"></span>
+        <i>&amp;</i>
+        <span data-k="brideFirstEn"></span>
+        <span class="km-name" data-k="brideKm"></span>
+      </h2>
+      <svg class="div"><use href="#divider"/></svg>
+      <p class="km date-km" data-k="dateKm"></p>
+      <p class="date-en" data-k="dateEn"></p>
+
+      <div class="count" id="count" aria-live="polite">
+        <div><b id="cD">0</b><span><span class="km">ថ្ងៃ</span>Days</span></div>
+        <div><b id="cH">0</b><span><span class="km">ម៉ោង</span>Hours</span></div>
+        <div><b id="cM">0</b><span><span class="km">នាទី</span>Mins</span></div>
+        <div><b id="cS">0</b><span><span class="km">វិនាទី</span>Secs</span></div>
+      </div>
+      <a class="btn-loc" href="#map"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span class="km">មើលទីតាំង</span> · See location</a>
+    </div>
+  </section>
+
+  <!-- ============ THE INVITATION CARD (from the printed card) ============ -->
+  <section class="band">
+    <article class="paper card-main">
+      <img class="fl fl-card-tl" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+      <img class="fl fl-card-br" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+      <svg class="flo flo-tr"><use href="#flo"/></svg>
+      <svg class="flo flo-bl"><use href="#flo"/></svg>
+
+      <p class="card-title" data-k="titleKm"></p>
+      <p class="card-sub">The Wedding Day</p>
+
+      <div class="parents">
+        <div>
+          <p class="km pn" data-k="groomFatherKm"></p>
+          <p class="km pn" data-k="groomMotherKm"></p>
+          <p class="pe" data-k="groomFatherEn"></p>
+          <p class="pe" data-k="groomMotherEn"></p>
+        </div>
+        <div>
+          <p class="km pn" data-k="brideFatherKm"></p>
+          <p class="km pn" data-k="brideMotherKm"></p>
+          <p class="pe" data-k="brideFatherEn"></p>
+          <p class="pe" data-k="brideMotherEn"></p>
+        </div>
+      </div>
+
+      <p class="honor">មានកិត្តិយសសូមគោរពអញ្ជើញ</p>
+      <svg class="div"><use href="#divider"/></svg>
+      <p class="km invite-km" data-k="inviteKm"></p>
+      <p class="invite-en" data-k="inviteEn"></p>
+
+      <div class="couple">
+        <div>
+          <p class="km lbl">កូនប្រុសនាម</p>
+          <p class="cn-km" data-k="groomKmFull"></p>
+          <p class="lbl-en">Groom</p>
+          <p class="cn-en" data-k="groomEn"></p>
+        </div>
+        <svg class="rings"><use href="#rings"/></svg>
+        <div>
+          <p class="km lbl">កូនស្រីនាម</p>
+          <p class="cn-km" data-k="brideKmFull"></p>
+          <p class="lbl-en">Bride</p>
+          <p class="cn-en" data-k="brideEn"></p>
+        </div>
+      </div>
+
+      <svg class="div"><use href="#divider"/></svg>
+      <p class="km when-km" data-k="whenKm"></p>
+      <p class="when-en" data-k="whenEn"></p>
+      <p class="thanks"><span class="km">សូមអរគុណ!</span> · Thank you!</p>
+    </article>
+  </section>
+
+
+  <!-- ============ DATE ============ -->
+  <section class="band">
+    <div class="paper venue-card">
+      <svg class="flo flo-tl small"><use href="#flo"/></svg><svg class="flo flo-br small"><use href="#flo"/></svg>
+      <h2 class="sec-title"><span class="km">ពេលវេលា</span><span>Save the date</span></h2>
+      <div class="big-date">
+        <span class="bd-day" data-k="dayNumber"></span>
+        <span class="bd-rest"><b data-k="weekdayEn"></b><span data-k="monthYearEn"></span><span class="bd-time" data-k="timeEn"></span></span>
+      </div>
+      <p class="km lunar" data-k="lunarKm"></p>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION / MAP ============ -->
+  <section class="band" id="map">
+    <div class="map-card">
+      <h2 class="sec-title light"><span class="km">ទីតាំងកម្មវិធី</span><span>Location</span></h2>
+      <p class="map-place"><span class="km" data-k="venueNameKm"></span> · <span data-k="venueNameEn"></span></p>
+      <p class="km map-addr" data-k="venueAddressKm"></p>
+      <p class="map-addr-en" data-k="venueAddressEn"></p>
+
+      <div class="map-frame" id="mapFrame">
+        <iframe id="mapEmbed" title="Map · Bride's House" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a class="map-open" id="mapOpen" target="_blank" rel="noopener" aria-label="Open the location in Google Maps"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h7v7h-2V6.4l-9.3 9.3-1.4-1.4L17.6 5H14V3ZM5 5h6v2H5v12h12v-6h2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/></svg><span class="km">បើកផែនទីធំ</span></a>
+      </div>
+
+      <a class="btn-map" id="mapBtn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span><span class="km">បើកក្នុង Google Maps</span><small>Open in Google Maps</small></span></a>
+      <div class="actions">
+        <a class="btn ghost-l" id="dirBtn" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4ZM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5Z"/></svg><span class="km">ណែនាំផ្លូវ</span> · Directions</a>
+        <a class="btn ghost-l" id="callBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg><span class="km">ទំនាក់ទំនង</span> · Call</a>
+      </div>
+      <p class="phone" id="phoneText"></p>
+    </div>
+  </section>
+
+  <!-- ============ SCHEDULE (hidden when CONFIG.program is empty) ============ -->
+  <section class="band" id="programSec">
+    <div class="glass">
+      <h2 class="sec-title light"><span class="km">កាលវិភាគកម្មវិធីមង្គលការ</span><span>Schedule</span></h2>
+      <ol class="sched" id="sched"></ol>
+    </div>
+  </section>
+
+  <!-- ============ MOMENTS ============ -->
+  <section class="band moments">
+    <h2 class="sec-title light reveal"><span class="km">អនុស្សាវរីយ៍</span><span>Our moments</span></h2>
+    <div class="cyl reveal" style="--d:.15s" id="cyl" role="region" aria-roledescription="carousel" aria-label="Our photos"></div>
+  </section>
+
+  <!-- ============ GIFT ============ -->
+  <section class="band">
+    <div class="glass gift glitter">
+      <h2 class="sec-title light"><span class="km">ចំណងដៃ</span><span>Wedding gift</span></h2>
+      <p class="km gift-note">វត្តមានរបស់លោកអ្នក គឺជាកាដូដ៏មានតម្លៃបំផុតសម្រាប់យើងខ្ញុំ</p>
+      <p class="gift-note en">Your presence is the greatest gift. If you wish to send a gift, you may use the QR below.</p>
+      <div class="qr-box">
+        <img id="qrImg" alt="Bank QR code for wedding gift">
+        <div class="qr-empty" id="qrEmpty">QR code<br><small>put your file at images/gift-qr.png</small></div>
+        <p class="bank" data-k="bankName"></p>
+        <p class="acct" data-k="accountName"></p>
+        <p class="acct num" data-k="accountNumber"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RSVP (only shows when CONFIG.rsvpUrl is set) ============ -->
+  <section class="band" id="rsvp" hidden>
+    <div class="paper">
+      <h2 class="sec-title"><span class="km">បញ្ជាក់ការចូលរួម</span><span>Will you join us?</span></h2>
+      <form id="rsvpForm" class="rsvp-form">
+        <label for="rName">ឈ្មោះ · Your name</label>
+        <input id="rName" name="name" required autocomplete="name">
+        <div class="choice">
+          <label><input type="radio" name="attend" value="yes" checked> <span class="km">ចូលរួម</span> · Coming</label>
+          <label><input type="radio" name="attend" value="no"> <span class="km">មិនអាចចូលរួម</span> · Can't come</label>
+        </div>
+        <label for="rCount">ចំនួនមនុស្ស · Number of people</label>
+        <input id="rCount" name="count" type="number" min="1" max="20" value="1" inputmode="numeric">
+        <label for="rMsg">ពាក្យជូនពរ · Wishes (optional)</label>
+        <textarea id="rMsg" name="message" rows="3"></textarea>
+        <button class="btn" type="submit" id="rBtn"><span class="km">ផ្ញើ</span> · Send</button>
+        <p class="rsvp-status" id="rStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="band foot glitter">
+    <img class="fl fl-bl" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+    <img class="fl fl-br" src="images/flowers-corner.webp" alt="" aria-hidden="true">
+    <p class="km-title gold">សូមអរគុណ</p>
+    <p class="script">Thank you</p>
+    <p class="names small"><span data-k="groomFirstEn"></span> <i>&amp;</i> <span data-k="brideFirstEn"></span></p>
+  </footer>
+</main>
+
+<button class="music" id="musicBtn" type="button" hidden aria-label="Music on or off">♪</button>
+<audio id="music" loop preload="none"></audio>
+
+<script src="smooth-scroll.js"></script>
+<script src="cylinder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
