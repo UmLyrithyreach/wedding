@@ -10,7 +10,7 @@
      After you upload the site, replace YOUR-SITE-LINK with your real address. -->
 <meta property="og:title" content="សិរីសួស្តីអាពាហ៍ពិពាហ៍ · Tola &amp; Rantheara">
 <meta property="og:description" content="សូមគោរពអញ្ជើញ · Friday, 18 December 2026">
-<meta property="og:image" content="https://umlyrithyreach.github.io/wedding/images/share-preview.jpg">
+<meta property="og:image" content="https://tola-rantheara.vercel.app/images/share-preview.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1c2410">
 
@@ -56,10 +56,9 @@
   </defs>
 </svg>
 
-<!-- Live garden background (arch, butterflies, birds) behind the whole page -->
-<div class="page-bg" aria-hidden="true">
-  <video class="page-bg-vid" id="bgVid" autoplay muted loop playsinline preload="auto"></video>
-  <div class="page-bg-shade"></div>
+<!-- Dark olive + gold glitter ground behind the whole page (same look as the cover) -->
+<div class="page-bg glitter" id="pageBg" aria-hidden="true">
+  <div class="falling"></div>
 </div>
 <!-- Flocks of birds that fly across the screen now and then (see app.js) -->
 <div class="birds-layer" id="birdsLayer" aria-hidden="true"></div>
@@ -79,14 +78,16 @@
     <h1 class="names"><span data-k="groomFirstEn"></span> <i>&amp;</i> <span data-k="brideFirstEn"></span></h1>
     <p class="cover-date" data-k="dateEn"></p>
 
-    <div class="guest">
-      <p class="km">សូមគោរពអញ្ជើញ</p>
-      <p class="guest-name" id="guestName"></p>
-    </div>
-
-    <button class="btn-open" id="openBtn" type="button">
-      <span class="km">បើកធៀប</span><span>Open invitation</span>
-    </button>
+    <form class="guest" id="guestForm" novalidate autocomplete="on">
+      <label class="km" for="guestInput">សូមបញ្ចូលឈ្មោះរបស់លោកអ្នក</label>
+      <small class="guest-hint">Please write your name to open the invitation</small>
+      <input class="guest-input" id="guestInput" name="name" type="text" maxlength="60" required
+        placeholder="ឈ្មោះរបស់អ្នក · Your name" autocomplete="name" enterkeyhint="go" lang="km">
+      <p class="guest-err km" id="guestErr" role="alert" hidden>សូមសរសេរឈ្មោះរបស់អ្នកជាមុនសិន · Please enter your name</p>
+      <button class="btn-open" id="openBtn" type="submit">
+        <span class="km">បើកធៀប</span><span>Open invitation</span>
+      </button>
+    </form>
   </div>
 </section>
 
@@ -112,6 +113,7 @@
       <div class="arch-wrap aw-lg"><img class="arch-fl" src="images/flowers-arch.webp" alt="" aria-hidden="true"><div class="arch"><img src="images/photo-green-1.jpg" alt="Bride and groom making a heart with their hands"></div></div>
     </div>
     <div class="hero-text">
+      <p class="welcome" id="welcome" hidden><span class="km">សូមគោរពអញ្ជើញ</span> <b id="welcomeName"></b></p>
       <p class="km-title gold" data-k="titleKm"></p>
       <h2 class="names stack-names">
         <span class="km-name" data-k="groomKm"></span>
