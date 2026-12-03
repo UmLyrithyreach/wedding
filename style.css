@@ -67,7 +67,7 @@ img{display:block;max-width:100%}
 .shadowed,.cover-in,.hero-text,.moments .sec-title,.foot>p{text-shadow:0 2px 12px rgba(10,14,4,.85)}
 
 .arch-wrap{position:relative;width:var(--aw);margin:0 auto}
-.aw-sm{--aw:min(52vw,220px);margin:22px auto 22px}
+.aw-sm{--aw:min(66vw,300px);margin:22px auto 22px}
 .aw-lg{--aw:min(72vw,360px);margin-top:20px}
 .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;overflow:hidden;
   box-shadow:0 0 0 2px var(--gold),0 0 0 9px var(--night),0 0 0 10.5px var(--gold-lt),0 26px 50px -16px rgba(0,0,0,.75)}
@@ -311,10 +311,10 @@ img{display:block;max-width:100%}
   .intro-names .ch,.intro-km,.intro-date{opacity:1;transform:none;filter:none}
 }
 
-/* short screens (laptops): shrink the cover photo so the name box and Open button fit without scrolling */
+/* short screens (phones in app browsers, laptops): size the cover photo by screen height so the name box and Open button fit without scrolling */
 @media (max-height:820px){
   .cover-in{padding-top:clamp(16px,4vh,40px)}
-  .cover .aw-sm{--aw:min(40vw,130px);margin:8px auto 8px}
+  .cover .aw-sm{--aw:min(58vw,30vh,260px);margin:10px auto 10px}
   .cover .guest-hint{display:none}
   .cover .names{font-size:clamp(36px,7vh,52px)}
   .cover .guest{margin:10px auto 8px;padding:8px 16px 10px;gap:4px}
