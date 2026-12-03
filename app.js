@@ -276,7 +276,21 @@ const CONFIG = {
     if (on) audio.play().then(() => mBtn.classList.add("on")).catch(() => mBtn.classList.remove("on"));
     else { audio.pause(); mBtn.classList.remove("on"); }
   };
-  mBtn.addEventListener("click", () => setMusic(audio.paused));
+  let mutedByGuest = false;
+  mBtn.addEventListener("click", () => { mutedByGuest = !audio.paused; setMusic(audio.paused); });
+  if (CONFIG.music) {
+    // Play from the very first screen. Browsers block sound until the visitor touches the page,
+    // so try right away, then start on the first tap/key anywhere (e.g. tapping the name box).
+    mBtn.hidden = false;
+    audio.preload = "auto";
+    setMusic(true);
+    const kick = (ev) => {
+      if (mBtn.contains(ev.target)) return; // the ♪ button handles its own tap
+      if (!mutedByGuest && audio.paused) setMusic(true);
+      for (const t of ["pointerdown", "touchend", "keydown"]) removeEventListener(t, kick, true);
+    };
+    for (const t of ["pointerdown", "touchend", "keydown"]) addEventListener(t, kick, true);
+  }
 
   // 10. Intro text: names rise in letter by letter
   $("introKm").textContent = `${CONFIG.groomKm} & ${CONFIG.brideKm}`;
@@ -357,7 +371,7 @@ const CONFIG = {
     $("welcome").hidden = false;
     if ($("rName")) $("rName").value = name;
     $("guestInput").blur();
-    if (CONFIG.music) { mBtn.hidden = false; setMusic(true); }
+    if (CONFIG.music && !mutedByGuest && audio.paused) setMusic(true);
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
     const secs = Number(CONFIG.introSeconds) || 0;
