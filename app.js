@@ -107,6 +107,30 @@ const CONFIG = {
   try { guest = guest || localStorage.getItem("guestName") || ""; } catch {}
   $("guestInput").value = guest;
 
+  // 2b. Fit the cover on one screen with no scrolling: shrink the photo just enough
+  const fitCover = () => {
+    const cover = $("cover"), inner = cover.querySelector(".cover-in"), wrap = cover.querySelector(".aw-sm");
+    if (cover.hidden) return;
+    wrap.style.removeProperty("--aw");
+    const cs = getComputedStyle(cover);
+    const room = cover.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const over = inner.offsetHeight - room;
+    if (over > 0) {
+      const aw = wrap.offsetWidth - over * 0.75 - 2; // photo is 3:4, so height = width × 4/3
+      wrap.style.setProperty("--aw", Math.max(110, Math.floor(aw)) + "px");
+    }
+  };
+  let fitW = innerWidth;
+  fitCover();
+  document.fonts?.ready.then(fitCover);
+  addEventListener("load", fitCover);
+  addEventListener("resize", () => {
+    // ignore the on-screen keyboard (height-only shrink while typing)
+    if (innerWidth === fitW && document.activeElement === $("guestInput")) return;
+    fitW = innerWidth;
+    fitCover();
+  });
+
   // 3. Program list (hidden when empty)
   const sched = $("sched");
   if (!CONFIG.program.length) $("programSec").hidden = true;
@@ -321,6 +345,7 @@ const CONFIG = {
     const name = $("guestInput").value.replace(/\s+/g, " ").trim();
     if (!name) {
       $("guestErr").hidden = false;
+      fitCover();
       const inp = $("guestInput");
       inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad");
       inp.focus();

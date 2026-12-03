@@ -94,7 +94,7 @@ img{display:block;max-width:100%}
 .ico{width:20px;height:20px;flex:none}
 
 /* ---------- cover ---------- */
-.cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow-y:auto;overflow-x:hidden;padding:24px 18px;
+.cover{position:fixed;inset:0;height:100dvh;z-index:20;display:grid;place-items:center;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) 18px max(12px,env(safe-area-inset-bottom));
   background:radial-gradient(60% 40% at 50% 34%,rgba(226,190,100,.26),transparent 70%),radial-gradient(130% 95% at 50% 40%,#2c3819,var(--night) 75%);
   transition:opacity .7s ease}
 .cover.out{opacity:0;pointer-events:none}
@@ -118,10 +118,10 @@ img{display:block;max-width:100%}
 .welcome{margin-bottom:6px;font-size:18px;color:var(--cream)}
 .welcome .km{color:var(--gold-lt);font-size:16px}
 .welcome b{font-family:var(--km);font-size:20px;color:#fff}
-.btn-open{display:inline-flex;flex-direction:column;align-items:center;min-width:220px;padding:12px 28px;border-radius:999px;border:1.5px solid var(--gold-lt);
-  background:linear-gradient(180deg,#dcbb63,var(--gold-dp));color:var(--night);font:700 16px/1.3 var(--serif);cursor:pointer;text-shadow:none;
+.btn-open{display:inline-flex;flex-direction:column;align-items:center;min-width:170px;padding:8px 24px;border-radius:999px;border:1.5px solid var(--gold-lt);
+  background:linear-gradient(180deg,#dcbb63,var(--gold-dp));color:var(--night);font:700 14px/1.25 var(--serif);cursor:pointer;text-shadow:none;
   box-shadow:0 0 0 6px rgba(234,213,151,.14),0 12px 26px -10px rgba(0,0,0,.7);animation:pulse 2.4s ease-in-out infinite}
-.btn-open .km{font-family:var(--moul);font-size:18px;line-height:1.8}
+.btn-open .km{font-family:var(--moul);font-size:15px;line-height:1.6}
 .falling{position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none}
 .falling i{position:absolute;top:-30px;border-radius:70% 0 70% 0;background:var(--c);opacity:.85;animation:fall linear infinite;box-shadow:0 0 6px rgba(255,240,190,.4)}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
@@ -319,5 +319,15 @@ img{display:block;max-width:100%}
   .cover .names{font-size:clamp(36px,7vh,52px)}
   .cover .guest{margin:10px auto 8px;padding:8px 16px 10px;gap:4px}
   .cover .guest-input{padding:9px 18px}
-  .cover .btn-open{margin-top:6px;padding:8px 28px}
+  .cover .btn-open{margin-top:6px;padding:6px 22px}
 }
+/* very short screens (small phones inside Telegram/Facebook): tighter text so the cover still fits */
+@media (max-height:580px){
+  .cover-in{padding-top:8px}
+  .cover .km-title{font-size:17px;line-height:1.6}
+  .cover .en-small{font-size:22px}
+  .cover .names{font-size:34px;margin:2px 0}
+  .cover-date{font-size:16px}
+  .cover .guest{margin:6px auto 4px;padding:6px 16px 8px}
+}
+@media (max-height:500px){.cover .en-small{display:none}}
