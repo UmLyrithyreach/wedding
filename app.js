@@ -267,29 +267,17 @@ const CONFIG = {
     }
   }
 
-  // 9. Music (optional)
+  // 9. Music: plays from the first screen. Browsers block sound until the visitor touches the page,
+  // so try right away, then keep trying on every tap/key until it is playing.
   const audio = $("music");
-  const mBtn = $("musicBtn");
-  if (CONFIG.music) audio.src = CONFIG.music;
-  const setMusic = (on) => {
-    if (!CONFIG.music) return;
-    if (on) audio.play().then(() => mBtn.classList.add("on")).catch(() => mBtn.classList.remove("on"));
-    else { audio.pause(); mBtn.classList.remove("on"); }
-  };
-  let mutedByGuest = false;
-  mBtn.addEventListener("click", () => { mutedByGuest = !audio.paused; setMusic(audio.paused); });
+  const playMusic = () => { if (CONFIG.music && audio.paused) audio.play().catch(() => {}); };
   if (CONFIG.music) {
-    // Play from the very first screen. Browsers block sound until the visitor touches the page,
-    // so try right away, then start on the first tap/key anywhere (e.g. tapping the name box).
-    mBtn.hidden = false;
+    audio.src = CONFIG.music;
     audio.preload = "auto";
-    setMusic(true);
-    const kick = (ev) => {
-      if (mBtn.contains(ev.target)) return; // the ♪ button handles its own tap
-      if (!mutedByGuest && audio.paused) setMusic(true);
-      for (const t of ["pointerdown", "touchend", "keydown"]) removeEventListener(t, kick, true);
-    };
-    for (const t of ["pointerdown", "touchend", "keydown"]) addEventListener(t, kick, true);
+    const evs = ["pointerdown", "touchend", "click", "keydown"];
+    for (const t of evs) addEventListener(t, playMusic, true);
+    audio.addEventListener("playing", () => { for (const t of evs) removeEventListener(t, playMusic, true); }, { once: true });
+    playMusic();
   }
 
   // 10. Intro text: names rise in letter by letter
@@ -371,7 +359,7 @@ const CONFIG = {
     $("welcome").hidden = false;
     if ($("rName")) $("rName").value = name;
     $("guestInput").blur();
-    if (CONFIG.music && !mutedByGuest && audio.paused) setMusic(true);
+    playMusic();
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);
     const secs = Number(CONFIG.introSeconds) || 0;

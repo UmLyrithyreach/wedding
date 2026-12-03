@@ -288,11 +288,6 @@ img{display:block;max-width:100%}
 @keyframes twinkle{50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
 .glass.gift>*:not(.sp):not(.dust){position:relative;z-index:1}
 
-/* ---------- music button ---------- */
-.music{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--gold-lt);
-  background:var(--night);color:var(--gold-lt);font-size:22px;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
-.music.on{animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 
 /* ---------- wider screens ---------- */
 @media (min-width:820px){
