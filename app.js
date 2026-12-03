@@ -267,17 +267,24 @@ const CONFIG = {
     }
   }
 
-  // 9. Music: plays from the first screen. Browsers block sound until the visitor touches the page,
-  // so try right away, then keep trying on every tap/key until it is playing.
+  // 9. Music: starts on the very first screen.
+  // Browsers only allow sound after the visitor touches the page, so the song starts silently on load
+  // (always allowed) and is unmuted by the first touch anywhere (e.g. tapping the name box).
   const audio = $("music");
-  const playMusic = () => { if (CONFIG.music && audio.paused) audio.play().catch(() => {}); };
+  const playMusic = () => {
+    if (!CONFIG.music) return;
+    if (!audio.paused && !audio.muted && audio.currentTime > 0) return; // already audible
+    audio.muted = false;
+    audio.play().catch(() => {});
+  };
   if (CONFIG.music) {
     audio.src = CONFIG.music;
     audio.preload = "auto";
-    const evs = ["pointerdown", "touchend", "click", "keydown"];
-    for (const t of evs) addEventListener(t, playMusic, true);
-    audio.addEventListener("playing", () => { for (const t of evs) removeEventListener(t, playMusic, true); }, { once: true });
-    playMusic();
+    audio.muted = true;
+    audio.play().catch(() => {});
+    // only these count as a "real" touch for the browser's sound rule
+    for (const t of ["touchend", "pointerup", "mousedown", "click", "keydown"])
+      addEventListener(t, playMusic, { capture: true, passive: true });
   }
 
   // 10. Intro text: names rise in letter by letter
