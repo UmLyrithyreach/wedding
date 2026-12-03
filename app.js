@@ -102,8 +102,10 @@ const CONFIG = {
 
   // 2. Guest name from the link: yoursite.com/?to=Uncle%20Dara
   const params = new URLSearchParams(location.search);
-  const guest = (params.get("to") || "").trim().slice(0, 80);
-  $("guestName").textContent = guest || `${CONFIG.defaultGuestKm} · ${CONFIG.defaultGuestEn}`;
+  // The guest types their name on the cover before opening (pre-filled from ?to= or their last visit)
+  let guest = (params.get("to") || "").trim().slice(0, 80);
+  try { guest = guest || localStorage.getItem("guestName") || ""; } catch {}
+  $("guestInput").value = guest;
 
   // 3. Program list (hidden when empty)
   const sched = $("sched");
@@ -204,9 +206,9 @@ const CONFIG = {
   tick();
 
   // 8a. Falling petals on the cover (white, yellow, soft green)
-  const fall = document.querySelector(".falling");
   const petalColors = ["#fffdf3", "#fff6d6", "#f5d36a", "#f9e7a3", "#b9cb7a", "#fffdf3"];
-  for (let i = 0; i < 16; i++) {
+  for (const fall of document.querySelectorAll(".falling"))
+  for (let i = 0; i < (fall.parentElement.id === "pageBg" ? 12 : 16); i++) {
     const petal = document.createElement("i");
     petal.style.left = Math.random() * 100 + "%";
     petal.style.setProperty("--c", petalColors[i % petalColors.length]);
@@ -219,7 +221,7 @@ const CONFIG = {
 
   // 8b. Glitter: fine gold dust + a few twinkling sparkles on dark areas
   for (const sec of document.querySelectorAll(".glitter")) {
-    const big = sec.id === "cover";
+    const big = sec.id === "cover" || sec.id === "pageBg";
     for (let i = 0; i < (big ? 60 : 30); i++) {
       const d = document.createElement("span");
       d.className = "dust";
@@ -277,20 +279,6 @@ const CONFIG = {
   addWord(CONFIG.brideFirstEn);
   introNames.parentElement.setAttribute("aria-label", `${CONFIG.groomFirstEn} and ${CONFIG.brideFirstEn}`);
 
-  // Live garden background: wide version on laptops/tablets, tall version on phones (both full-res, never stretched)
-  const bgVid = $("bgVid");
-  const wideMq = matchMedia("(min-aspect-ratio: 9/10)");
-  const setBg = () => {
-    const v = wideMq.matches ? "wide" : "tall";
-    if (bgVid.dataset.v === v) return;
-    bgVid.dataset.v = v;
-    bgVid.poster = `images/garden-bg-${v}.jpg`;
-    bgVid.src = `images/garden-bg-${v}.mp4`;
-    bgVid.play().catch(() => {});
-  };
-  setBg();
-  wideMq.addEventListener("change", setBg);
-
   // 11. Open: cover → intro video (3–4 s) → invitation
   const intro = $("intro");
   const vid = $("introVid");
@@ -327,7 +315,23 @@ const CONFIG = {
       setTimeout(fly, 1500);
     }).catch(() => {});
   }
-  $("openBtn").addEventListener("click", () => {
+  $("guestInput").addEventListener("input", () => { $("guestErr").hidden = true; $("guestInput").classList.remove("bad"); });
+  $("guestForm").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const name = $("guestInput").value.replace(/\s+/g, " ").trim();
+    if (!name) {
+      $("guestErr").hidden = false;
+      const inp = $("guestInput");
+      inp.classList.remove("bad"); void inp.offsetWidth; inp.classList.add("bad");
+      inp.focus();
+      return;
+    }
+    guest = name;
+    try { localStorage.setItem("guestName", name); } catch {}
+    $("welcomeName").textContent = name;
+    $("welcome").hidden = false;
+    if ($("rName")) $("rName").value = name;
+    $("guestInput").blur();
     if (CONFIG.music) { mBtn.hidden = false; setMusic(true); }
     document.body.classList.remove("locked");
     window.scrollTo(0, 0);

@@ -30,14 +30,9 @@ img{display:block;max-width:100%}
 .km{font-family:var(--km);line-height:1.9}
 .band{position:relative;padding:clamp(36px,6vw,72px) max(5vw,14px)}
 
-/* real garden behind the page */
-.page-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#eef0e4 url(images/garden-bg-tall.jpg) center/cover no-repeat}
-@media (min-aspect-ratio:9/10){.page-bg{background-image:url(images/garden-bg-wide.jpg)}}
-.page-bg-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-@media (min-aspect-ratio:9/10){.page-bg-vid{object-position:50% 100%}.page-bg{background-position:50% 100%}}
-/* soft olive veil so gold text stays readable while the garden and birds show through */
-.page-bg-shade{position:absolute;inset:0;background:linear-gradient(rgba(27,35,15,.38),rgba(27,35,15,.5) 60%,rgba(27,35,15,.62))}
-@media (prefers-reduced-motion:reduce){.page-bg-vid{display:none}}
+/* dark olive + gold glitter ground behind the page (matches the cover) */
+.page-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:radial-gradient(60% 45% at 50% 34%,rgba(226,190,100,.2),transparent 70%),radial-gradient(130% 95% at 50% 40%,#2c3819,var(--night) 75%)}
 .birds-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 .flock{position:absolute;width:min(720px,120vw);height:auto;filter:drop-shadow(0 2px 3px rgba(10,14,4,.45));animation:flock 3.6s ease-in-out forwards}
 @keyframes flock{0%{opacity:0;transform:translateX(6vw)}12%{opacity:.95}80%{opacity:.95}100%{opacity:0;transform:translateX(-8vw)}}
@@ -109,7 +104,20 @@ img{display:block;max-width:100%}
 .cover-date{font-size:19px;font-weight:600;color:var(--cream);margin-top:2px}
 .guest{margin:18px auto 20px;padding:12px 16px;border-top:1px solid rgba(232,211,145,.5);border-bottom:1px solid rgba(232,211,145,.5)}
 .guest .km{color:var(--gold-lt);font-size:16px}
-.guest-name{font-family:var(--km);font-size:clamp(20px,5.4vw,24px);font-weight:700;color:#fff;line-height:1.6}
+.guest{display:grid;justify-items:center;gap:6px;max-width:360px;padding:14px 16px 18px}
+.guest label.km{font-size:17px;font-weight:700}
+.guest-hint{font-size:15px;color:rgba(248,244,230,.75);font-style:italic;margin-top:-6px}
+.guest-input{width:100%;margin:6px 0 4px;padding:12px 18px;border-radius:999px;border:1.5px solid rgba(234,213,151,.7);background:rgba(255,252,243,.08);color:#fff;
+  font:600 18px/1.6 var(--km);text-align:center;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.guest-input::placeholder{color:rgba(248,244,230,.5);font-weight:400}
+.guest-input:focus{border-color:var(--gold-lt);background:rgba(255,252,243,.14);box-shadow:0 0 0 4px rgba(234,213,151,.18)}
+.guest-input.bad{border-color:#f0a58f;animation:shake .4s}
+.guest-err{font-size:14px;color:#ffc9b8;line-height:1.6}
+.guest .btn-open{margin-top:10px}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.welcome{margin-bottom:6px;font-size:18px;color:var(--cream)}
+.welcome .km{color:var(--gold-lt);font-size:16px}
+.welcome b{font-family:var(--km);font-size:20px;color:#fff}
 .btn-open{display:inline-flex;flex-direction:column;align-items:center;min-width:220px;padding:12px 28px;border-radius:999px;border:1.5px solid var(--gold-lt);
   background:linear-gradient(180deg,#dcbb63,var(--gold-dp));color:var(--night);font:700 16px/1.3 var(--serif);cursor:pointer;text-shadow:none;
   box-shadow:0 0 0 6px rgba(234,213,151,.14),0 12px 26px -10px rgba(0,0,0,.7);animation:pulse 2.4s ease-in-out infinite}
@@ -301,4 +309,15 @@ img{display:block;max-width:100%}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .intro-names .ch,.intro-km,.intro-date{opacity:1;transform:none;filter:none}
+}
+
+/* short screens (laptops): shrink the cover photo so the name box and Open button fit without scrolling */
+@media (max-height:820px){
+  .cover-in{padding-top:clamp(16px,4vh,40px)}
+  .cover .aw-sm{--aw:min(40vw,130px);margin:8px auto 8px}
+  .cover .guest-hint{display:none}
+  .cover .names{font-size:clamp(36px,7vh,52px)}
+  .cover .guest{margin:10px auto 8px;padding:8px 16px 10px;gap:4px}
+  .cover .guest-input{padding:9px 18px}
+  .cover .btn-open{margin-top:6px;padding:8px 28px}
 }

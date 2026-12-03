@@ -1,0 +1,6 @@
+.backup
+.git
+README.md
+rsvp-google-script.gs
+.env*
+.vercel
