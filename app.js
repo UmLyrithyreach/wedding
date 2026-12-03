@@ -87,7 +87,7 @@ const CONFIG = {
   introSeconds: 3.8,
 
   // Optional extras — leave "" to switch them off
-  music: "images/music.mp3",   // background song (volume is lowered inside the file itself)
+  music: "images/music.mp3?v=2",   // background song (volume is lowered inside the file itself)
   rsvpUrl: "", // your Google Apps Script link, see README
 };
 /* ======================= END OF EDITABLE PART ======================= */
