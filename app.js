@@ -65,12 +65,12 @@ const CONFIG = {
   venueAddressKm: "ភូមិសំរោងត្បូង សង្កាត់សំរោង ខណ្ឌព្រែកព្នៅ រាជធានីភ្នំពេញ",
   venueAddressEn: "Samraong Tbong Village, Sangkat Samraong, Khan Prek Pnov, Phnom Penh",
   // Better: open Google Maps → find the house → Share → Copy link → paste here
-  mapUrl: "https://maps.google.com/maps?q=11.686172,104.830679&ll=11.686172,104.830679&z=16",
+  mapUrl: "https://maps.google.com/maps?q=11.6851778,104.8308811&ll=11.6851778,104.8308811&z=16",
   // "Directions" button. Put the house's coordinates or address after destination=
-  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=11.686172,104.830679",
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=11.6851778,104.8308811",
   // Live map shown inside the page once the site is online.
   // Google Maps → the house → Share → Embed a map → copy only the link inside src="..."
-  mapEmbedUrl: "https://maps.google.com/maps?q=11.686172,104.830679&ll=11.686172,104.830679&z=16&hl=en&output=embed",
+  mapEmbedUrl: "https://maps.google.com/maps?q=11.6851778,104.8308811&ll=11.6851778,104.8308811&z=16&hl=en&output=embed",
   phone: "", // e.g. "012 345 678" — leave "" to hide the Call button
 
   // Gift
